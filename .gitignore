@@ -1,0 +1,23 @@
+# Patient-level / exported data (DUA-restricted) and generated outputs
+data/
+results/
+*.csv
+*.png
+*.pdf
+*.jpg
+*.tiff
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

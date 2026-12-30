@@ -65,7 +65,7 @@ results_summary/                      Aggregate (non-patient-level) summary
 
 ```
 python >= 3.9
-pandas, numpy, scipy, statsmodels, matplotlib
+pandas, numpy, scipy, statsmodels, matplotlib, pillow
 ```
 
 Install with `pip install -r requirements.txt`.

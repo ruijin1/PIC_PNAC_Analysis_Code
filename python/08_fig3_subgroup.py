@@ -40,13 +40,13 @@ add("", "Not preterm", d[d.preterm==0], "bw_kg")
 t = pd.DataFrame(blocks, columns=["blk","lab","txt","ev","or","lo","hi"])
 t.to_csv(os.path.join(OUT_DIR, "subgroup_summary.csv"), index=False)
 
-fig, ax = plt.subplots(figsize=(7.6,4.8))
-y = np.arange(len(t))[::-1].astype(float)
-shift = 0.0
-ys = []
-for i,row in t.iterrows():
-    if row.blk=="Stratified": shift -= 0.8
-    ys.append(0)
+from matplotlib.transforms import blended_transform_factory
+
+# Native 18.0 cm width at 300 dpi (2126 px) so font sizes stay true on submission
+FIGSIZE_W, FIGSIZE_H = 7.087, 5.35
+fig, ax = plt.subplots(figsize=(FIGSIZE_W, FIGSIZE_H))
+fig.subplots_adjust(left=0.30, right=0.55, top=0.87, bottom=0.17)
+
 ypos = []
 cur = len(t)+1.5
 for i,row in t.iterrows():
@@ -58,24 +58,35 @@ ypos = np.array(ypos)
 ax.errorbar(t["or"], ypos, xerr=[t["or"]-t["lo"], t["hi"]-t["or"]], fmt="o",
             color="#1D9E75", ecolor="#5F5E5A", elinewidth=1.2, capsize=3, markersize=6)
 ax.axvline(1.0, color="#888780", linestyle="--", linewidth=0.9)
+
+# Right-hand text columns: x in figure coordinates (outside the plotting area),
+# y in data coordinates -> columns never collide with error bars or each other.
+blend = blended_transform_factory(fig.transFigure, ax.transData)
+X_OR, X_EV = 0.60, 0.97
 for i,row in t.iterrows():
-    ax.text(9.2, ypos[i], row["txt"], va="center", ha="left", fontsize=8, color="#2C2C2A")
-    ax.text(13.6, ypos[i], row["ev"], va="center", ha="right", fontsize=8, color="#2C2C2A")
+    ax.text(X_OR, ypos[i], row["txt"], transform=blend, va="center", ha="left",
+            fontsize=8, color="#2C2C2A")
+    ax.text(X_EV, ypos[i], row["ev"], transform=blend, va="center", ha="right",
+            fontsize=8, color="#2C2C2A")
 ax.set_yticks(ypos)
 ax.set_yticklabels(t["lab"], fontsize=8.5)
 ax.set_xscale("log")
-ax.set_xlim(0.18, 14)
-ax.set_xticks([0.2,0.5,1,2,5,10])
-ax.set_xticklabels(["0.2","0.5","1","2","5","10"], fontsize=8)
+ax.set_xlim(0.18, 8)
+ax.set_xticks([0.2,0.5,1,2,5])
+ax.set_xticklabels(["0.2","0.5","1","2","5"], fontsize=8)
+ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+ax.set_ylim(ypos.min()-0.9, ypos.max()+1.6)
 ax.set_xlabel("Adjusted odds ratio (delayed PN initiation >3 d)", fontsize=9)
-ax.text(9.2, ypos.max()+1.0, "OR (95% CI)", fontsize=8, color="#5F5E5A")
-ax.text(13.6, ypos.max()+1.0, "Events/N", fontsize=8, color="#5F5E5A", ha="right")
+ax.text(X_OR, ypos.max()+1.1, "OR (95% CI)", transform=blend, fontsize=8,
+        color="#5F5E5A", ha="left", va="bottom")
+ax.text(X_EV, ypos.max()+1.1, "Events/N", transform=blend, fontsize=8,
+        color="#5F5E5A", ha="right", va="bottom")
 for s in ["top","right","left"]: ax.spines[s].set_visible(False)
 ax.tick_params(axis="y", length=0)
 ax.grid(axis="x", color="#E5E3DC", linewidth=0.6)
 ax.set_axisbelow(True)
-ax.set_title("Delayed PN initiation and PNAC: subgroup and stratified analyses", fontsize=10)
-plt.tight_layout()
+ax.set_title("Delayed PN initiation and PNAC: subgroup and stratified analyses", fontsize=9.5)
 plt.savefig(os.path.join(OUT_DIR, "fig3_subgroup.png"), dpi=300)
 print(t[["lab","or","lo","hi","ev"]].to_string(index=False))
 print("saved")

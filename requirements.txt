@@ -3,3 +3,4 @@ numpy>=1.21
 scipy>=1.7
 statsmodels>=0.13
 matplotlib>=3.4
+pillow>=9.0

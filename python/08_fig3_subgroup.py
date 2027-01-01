@@ -72,9 +72,9 @@ ypos = np.array(ypos, dtype=float)
 # ---- figure: left forest panel + right numeric columns
 # width 2126 px @ 300 dpi to match Figure 1/2/4 in the submission package
 fig_w = 2126 / 300.0
-fig = plt.figure(figsize=(fig_w, 5.05), dpi=300)
+fig = plt.figure(figsize=(fig_w, 5.35), dpi=300)
 gs = fig.add_gridspec(1, 2, width_ratios=[3.0, 2.1], wspace=0.02,
-                      left=0.235, right=0.99, bottom=0.16, top=0.86)
+                      left=0.30, right=0.99, bottom=0.16, top=0.86)
 ax = fig.add_subplot(gs[0, 0])
 ax_txt = fig.add_subplot(gs[0, 1])
 ax_txt.set_axis_off()
@@ -88,7 +88,7 @@ ax.set_xscale("log")
 ax.set_xlim(0.18, 14)
 ax.set_xticks([0.2, 0.5, 1, 2, 5, 10])
 ax.set_xticklabels(["0.2", "0.5", "1", "2", "5", "10"], fontsize=8.2)
-ax.set_xlabel("Adjusted odds ratio (delayed PN initiation >3 d)", fontsize=9.2, color="#2C2C2A")
+ax.set_xlabel("Adjusted odds ratio (delayed PN initiation >3 d)", fontsize=9.2, color="#2C2C2A", labelpad=6)
 for s in ["top", "right", "left"]:
     ax.spines[s].set_visible(False)
 ax.tick_params(axis="y", length=0)
